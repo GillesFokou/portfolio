@@ -27,7 +27,7 @@ const DICT = [
 ["Études", "Studies", "Studium"],
 ["Contact", "Contact", "Kontakt"],
 ["Bonjour et bienvenue !", "Hello and welcome!", "Hallo und willkommen!"],
-["Étudiant en 4ème année de cycle ingénieur en informatique et réseaux", "4th-year engineering student in computer science and networks", "Ingenieurstudent im 4. Jahr in Informatik und Netzwerken"],
+["Étudiant en 4e année de cycle ingénieur en informatique et réseaux", "4th-year engineering student in computer science and networks", "Ingenieurstudent im 4. Jahr in Informatik und Netzwerken"],
 ["J'aime comprendre comment les choses marchent : les réseaux, la sécurité, les systèmes et le code. J'apprends en essayant, en cassant parfois, puis en construisant des projets qui servent à quelque chose.", "I like to understand how things work: networks, security, systems and code. I learn by trying, sometimes by breaking things, and then by building projects that are actually useful.", "Ich möchte verstehen, wie Dinge funktionieren: Netzwerke, Sicherheit, Systeme und Code. Ich lerne durch Ausprobieren, manchmal durch Kaputtmachen, und dann durch Projekte, die wirklich nützlich sind."],
 ["Voir mes projets", "See my projects", "Meine Projekte ansehen"],
 ["Télécharger mon CV", "Download my CV", "Lebenslauf herunterladen"],
@@ -50,7 +50,7 @@ const DICT = [
 ["Cycle ingénieur", "Engineering program", "Ingenieurstudium"],
 ["ESAIP, Angers", "ESAIP, Angers", "ESAIP, Angers"],
 ["Informatique et réseaux", "Computer science and networks", "Informatik und Netzwerke"],
-["Cybersécurité, Linux, réseaux, administration de systèmes", "Cybersecurity, Linux, networks, system administration", "Cybersicherheit, Linux, Netzwerke, Systemadministration"],
+["Cybersécurité, Réseaux, Administration de systèmes", "Cybersecurity, networks, system administration", "Cybersicherheit, Netzwerke, Systemadministration"],
 ["Erasmus en République tchèque", "Erasmus in the Czech Republic", "Erasmus in Tschechien"],
 ["CE QUE JE SAIS FAIRE", "WHAT I CAN DO", "WAS ICH KANN"],
 ["Mes compétences", "My skills", "Meine Fähigkeiten"],
@@ -87,6 +87,7 @@ const DICT = [
 ["Une étude du brouillage radio (jamming) : je simule les signaux, puis j'observe ce que le brouillage change.", "A study of radio jamming: I simulate the signals, then observe what the jamming changes.", "Eine Studie über Funkstörungen (Jamming): Ich simuliere die Signale und beobachte, was die Störung verändert."],
 ["Signal", "Signal", "Signal"],
 ["Application · Code", "Application · Code", "Anwendung · Code"],
+["Application musicale", "Music app", "Musik-App"],
 ["Une application autour de la musique. J'y ai appris à réfléchir à la logique d'une appli, puis à la construire.", "An app about music. I learned to think through an app's logic, then build it.", "Eine App rund um Musik. Dabei habe ich gelernt, die Logik einer App zu durchdenken und sie zu bauen."],
 ["Application", "Application", "Anwendung"],
 ["Programmation", "Programming", "Programmierung"],
@@ -113,8 +114,8 @@ const DICT = [
 ["Lycée · Cameroun", "High school · Cameroon", "Schule · Kamerun"],
 ["Avec le club, j'ai monté un serveur Linux local pour donner aux élèves accès aux cours.", "With the club, I set up a local Linux server to give students access to lessons.", "Mit dem Club habe ich einen lokalen Linux-Server eingerichtet, damit die Schüler Zugang zu den Kursen haben."],
 ["APPRENDRE", "LEARNING", "LERNEN"],
-["Mes études", "My studies", "Mein Studium"],
-["Spécialité : cybersécurité et systèmes", "Specialty: cybersecurity and systems", "Schwerpunkt: Cybersicherheit und Systeme"],
+["Ma formation", "My education", "Meine Ausbildung"],
+["Spécialité : cybersécurité", "Specialty: cybersecurity", "Schwerpunkt: Cybersicherheit"],
 ["En cours", "Ongoing", "Laufend"],
 ["PREUVES À L'APPUI", "PROOF", "NACHWEISE"],
 ["Certificats et documents", "Certificates and documents", "Zertifikate und Dokumente"],
@@ -139,11 +140,19 @@ const DICT = [
 ["Me contacter", "Contact me", "Kontakt aufnehmen"],
 ["Envoyez-moi un e-mail pour parler d'un projet ou d'une opportunité.", "Send me an email to talk about a project or an opportunity.", "Schick mir eine E-Mail, um über ein Projekt oder eine Gelegenheit zu sprechen."],
 ["Me contacter →", "Contact me →", "Kontakt aufnehmen →"],
-["Fait avec curiosité et passion par Gilles Adrien FOKOU TOUO.", "Made with curiosity and passion by Gilles Adrien FOKOU TOUO.", "Mit Neugier und Leidenschaft gemacht von Gilles Adrien FOKOU TOUO."],
+["Fait par Gilles Adrien FOKOU TOUO.", "Made by Gilles Adrien FOKOU TOUO.", "Erstellt von Gilles Adrien FOKOU TOUO."],
 ["Retour en haut", "Back to top", "Nach oben"]
 ];
 
 const TEXTS = new Map(DICT.map(([fr, en, de]) => [fr, { fr, en, de }]));
+
+// Anciens textes encore présents dans index.html -> version corrigée
+[
+    ["Étudiant en 4ème année de cycle ingénieur en informatique et réseaux", "Étudiant en 4e année de cycle ingénieur en informatique et réseaux"],
+    ["Application Music", "Application musicale"],
+    ["Mes Formations", "Ma formation"]
+].forEach(([ancien, corrige]) => TEXTS.set(ancien, TEXTS.get(corrige)));
+
 const norm = s => s.replace(/\s+/g, " ").trim();
 const items = [];
 
@@ -183,5 +192,4 @@ try {
     else if ((navigator.language || "").startsWith("de")) startLang = "de";
     else if ((navigator.language || "").startsWith("en")) startLang = "en";
 } catch (e) { /* ignoré */ }
-if (startLang !== "fr") setLang(startLang);
-else setLang("fr");
+setLang(startLang);
