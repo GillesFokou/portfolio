@@ -37,6 +37,7 @@ const DICT = [
 ["Opérateur de câblage", "Wiring operator", "Verdrahtungsmitarbeiter"],
 ["Application des procédures de câblage, de test et de contrôle, et réalisation des contrôles.", "Following wiring, testing and inspection procedures, and carrying out checks.", "Anwendung der Verfahren für Verdrahtung, Prüfung und Kontrolle sowie Durchführung der Kontrollen."],
 ["Terra Botanica · Angers, France", "Terra Botanica · Angers, France", "Terra Botanica · Angers, Frankreich"],
+["Application Android de planning pour les équipes d'événements : le chef crée les missions, les bénévoles les consultent et les valident en scannant un QR code.", "An Android planning app for event teams: the lead creates tasks, volunteers view them and confirm them by scanning a QR code.", "Eine Android-Planungs-App für Event-Teams: Die Leitung erstellt Aufgaben, die Freiwilligen sehen sie und bestätigen sie per QR-Code-Scan."],
 ["Voir mes projets", "See my projects", "Meine Projekte ansehen"],
 ["Télécharger mon CV", "Download my CV", "Lebenslauf herunterladen"],
 ["Réseaux et cybersécurité", "Networks and cybersecurity", "Netzwerke und Cybersicherheit"],
